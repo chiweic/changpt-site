@@ -81,6 +81,7 @@ URL and add the `Authorization` header.
 
 | Tool | Purpose |
 |---|---|
+| **`retrieve`** ⭐ *recommended* | Natural-language retrieval — returns, in **one call**, the top-`k` passages, each with the matched `snippet` **and its chapter-level `context`** (the grounding text) plus `chapter_code`, `citation`, `book_code`, `score`. Folds search + chapter fetch; ground answers in `context`. Same book scoping (`book_ids` / `exclude_book_ids`). |
 | **`search_ddc_teachings`** | Natural-language search over 《法鼓全集》. Returns reranked passages with citation + `chapter_code`. Supports **bo
 ok scoping**: search all books, a chosen list (`book_ids`), or all-except-a-list (`exclude_book_ids`). |
 | **`list_ddc_books`** | Enumerate the 110-book catalog (`book_code`, `book_title`, `category_title`) to build `book_ids` / `exclude_book_ids`. N
@@ -88,7 +89,32 @@ o args. |
 | **`get_chapter`** | Fetch one full chapter by `chapter_code` (from a search hit). |
 | **`get_book_outline`** | List a book's chapters (table of contents) by `book_code`. |
 
-### Example: search, scoped to a single book
+### Example: retrieve (recommended — chunk + chapter context in one call)
+
+```json
+// retrieve
+{ "query": "默照禪的方法", "k": 5, "book_ids": ["04-03"] }
+```
+
+Returns a list of passages, each:
+
+```json
+{
+  "chapter_code": "11-03-002",
+  "source": "faguquanji",
+  "title": "聖嚴法師教默照禪",
+  "snippet": "…the matched span…",
+  "context": "…the matched span plus its chapter-level surrounding text — the grounding basis…",
+  "citation": "《聖嚴法師教默照禪》，第十一輯，頁 42",
+  "book_code": "04-03",
+  "score": 0.98
+}
+```
+
+Ground answers in `context` and cite `chapter_code`. The context width is tuned
+server-side (no argument). Use `get_chapter` only when you need a whole chapter.
+
+### Example: search_ddc_teachings (raw snippets)
 
 ```json
 // search_ddc_teachings
