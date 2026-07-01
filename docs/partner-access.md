@@ -81,7 +81,7 @@ URL and add the `Authorization` header.
 
 | Tool | Purpose |
 |---|---|
-| **`retrieve`** ⭐ *recommended* | Natural-language retrieval — returns, in **one call**, the top-`k` passages, each with the matched `snippet` **and its chapter-level `context`** (the grounding text) plus `chapter_code`, `citation`, `book_code`, `score`. Folds search + chapter fetch; ground answers in `context`. Same book scoping (`book_ids` / `exclude_book_ids`). |
+| **`retrieve`** ⭐ *recommended* | Natural-language retrieval — returns, in **one call**, the top-`k` `Passage` objects, each with the matched `snippet` **and its section-bounded `context`** (the grounding text) plus `section_id`, `source`, `attribution`, `title`, `citation`, `book_id`, `mid_id`, `score`. Folds search + section grounding; ground answers in `context`, cite `section_id` + `attribution`. Same book scoping (`book_ids` / `exclude_book_ids`). |
 | **`search_ddc_teachings`** | Natural-language search over 《法鼓全集》. Returns reranked passages with citation + `chapter_code`. Supports **bo
 ok scoping**: search all books, a chosen list (`book_ids`), or all-except-a-list (`exclude_book_ids`). |
 | **`list_ddc_books`** | Enumerate the 110-book catalog (`book_code`, `book_title`, `category_title`) to build `book_ids` / `exclude_book_ids`. N
@@ -96,23 +96,27 @@ o args. |
 { "query": "默照禪的方法", "k": 5, "book_ids": ["04-03"] }
 ```
 
-Returns a list of passages, each:
+Returns a list of `Passage` objects, each:
 
 ```json
 {
-  "chapter_code": "11-03-002",
+  "section_id": "faguquanji:11-03-002#007",
   "source": "faguquanji",
-  "title": "聖嚴法師教默照禪",
+  "attribution": "聖嚴法師",
+  "title": "默照禪的下手方法",
   "snippet": "…the matched span…",
-  "context": "…the matched span plus its chapter-level surrounding text — the grounding basis…",
+  "context": "…the matched span's section (topic-bounded), sized to a grounding budget — the basis…",
   "citation": "《聖嚴法師教默照禪》，第十一輯，頁 42",
-  "book_code": "04-03",
+  "book_id": "04-03",
+  "mid_id": "11-03-002",
   "score": 0.98
 }
 ```
 
-Ground answers in `context` and cite `chapter_code`. The context width is tuned
-server-side (no argument). Use `get_chapter` only when you need a whole chapter.
+Ground answers in `context` and cite `section_id` + `attribution`. The `context` is
+the matched passage's **topic-bounded section**, sized server-side to a grounding
+budget (no argument). `mid_id` is the chapter code (use with `get_chapter` for the
+whole chapter); `title` is a section label for navigation, not a citation.
 
 ### Example: search_ddc_teachings (raw snippets)
 
