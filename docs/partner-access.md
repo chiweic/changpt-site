@@ -82,8 +82,7 @@ URL and add the `Authorization` header.
 | Tool | Purpose |
 |---|---|
 | **`retrieve`** ⭐ *recommended* | Natural-language retrieval — returns, in **one call**, the top-`k` `Passage` objects, each with the matched `snippet` **and its section-bounded `context`** (the grounding text) plus `section_id`, `source`, `attribution`, `title`, `citation`, `book_id`, `mid_id`, `score`. Folds search + section grounding; ground answers in `context`, cite `section_id` + `attribution`. Same book scoping (`book_ids` / `exclude_book_ids`). |
-| **`search_ddc_teachings`** | Natural-language search over 《法鼓全集》. Returns reranked passages with citation + `chapter_code`. Supports **bo
-ok scoping**: search all books, a chosen list (`book_ids`), or all-except-a-list (`exclude_book_ids`). |
+| **`search_ddc_teachings`** *(legacy)* | ⚠️ **Deprecated — use `retrieve`.** Returns raw snippets (no grounding context), which invites over-search and weaker grounding. Kept only for backward compatibility; new integrations should call `retrieve`. Same book scoping. |
 | **`list_ddc_books`** | Enumerate the 110-book catalog (`book_code`, `book_title`, `category_title`) to build `book_ids` / `exclude_book_ids`. N
 o args. |
 | **`get_chapter`** | Fetch one full chapter by `chapter_code` (from a search hit). |
