@@ -33,7 +33,7 @@ function HomepageHero() {
         </Link>
         <Link
           className={`button button--outline button--lg ${styles.buttonInk}`}
-          to="/docs/intro">
+          to="/docs/partner-access">
           開發者文件
         </Link>
       </div>
@@ -45,7 +45,7 @@ function ExploreSection() {
   const items = [
     {
       title: '文件 Docs',
-      to: '/docs/intro',
+      to: '/docs/partner-access',
       description: 'Partner API 指南與完整 API 參考，含 curl 與 Python 範例。',
     },
     {
