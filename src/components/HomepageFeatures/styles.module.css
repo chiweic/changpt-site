@@ -2,8 +2,24 @@
    The icon PNGs carry the band's #1a1a1a background, so the band must match. */
 .featureBand {
   background: #1a1a1a;
-  padding: 3.5rem 0;
+  padding: 4rem 0;
   color: #faf9f6;
+}
+
+.bandHeading {
+  text-align: center;
+  font-size: 1.75rem;
+  color: #faf9f6;
+  margin-bottom: 0.25rem;
+}
+
+.bandKicker {
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--changpt-gold);
+  margin-bottom: 2.5rem;
 }
 
 .feature {

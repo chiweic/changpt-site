@@ -42,6 +42,13 @@
   --ifm-background-color: #171614;
   --ifm-navbar-background-color: #171614;
 
+  /* The :root block pins --ifm-font-color-base to dark ink for the cream light
+     theme; dark mode must flip it back to a light tone or all base text
+     (navbar links included) stays dark-on-dark and disappears. */
+  --ifm-font-color-base: #ece9e3;
+  --ifm-navbar-link-color: rgba(250, 249, 246, 0.85);
+  --ifm-navbar-link-hover-color: var(--changpt-gold);
+
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
@@ -68,6 +75,9 @@
   --ifm-footer-background-color: #1a1a1a;
   --ifm-footer-link-color: rgba(250, 249, 246, 0.7);
   --ifm-footer-title-color: var(--changpt-gold);
+  /* Gold hairline so the ink footer separates from the equally-dark feature
+     band above it (they share #1a1a1a and would otherwise blend into one block). */
+  border-top: 1px solid rgba(176, 146, 105, 0.35);
 }
 
 .footer--dark .footer__copyright {

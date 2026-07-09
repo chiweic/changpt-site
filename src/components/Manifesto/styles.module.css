@@ -1,0 +1,56 @@
+/* Cream editorial band that defines the Religious-tech category. */
+.manifesto {
+  padding: 4.5rem 1rem;
+  text-align: center;
+  background: var(--ifm-background-color);
+}
+
+.kicker {
+  font-size: 0.8rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--changpt-gold);
+  margin-bottom: 0.75rem;
+}
+
+.heading {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.lead {
+  max-width: 46rem;
+  margin: 0 auto 1.25rem;
+  font-size: 1.2rem;
+  line-height: 2;
+  color: var(--ifm-font-color-base);
+}
+
+.lead strong {
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+.sub {
+  max-width: 42rem;
+  margin: 0 auto;
+  color: var(--ifm-font-color-base);
+  opacity: 0.75;
+  line-height: 1.9;
+}
+
+.en {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+@media screen and (max-width: 600px) {
+  .manifesto {
+    padding: 3rem 1rem;
+  }
+  .lead {
+    font-size: 1.05rem;
+  }
+}
