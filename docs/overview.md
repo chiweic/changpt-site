@@ -31,7 +31,7 @@ through one of two paths:
 Desktop / Claude Code、任何 MCP 相容客戶端，或直接以 HTTP 呼叫。核心工具 `retrieve` 一次
 回傳最相關段落與其**章節脈絡（grounding context）**及引用資訊。
 
-→ 開始使用：[DDC Partner Access Guide](/docs/partner-access)
+→ 開始使用：[DDC Partner Access Guide](/docs/partner-access)　·　線上試用：[API 測試台](/docs/playground)
 
 ### Partner API — 建構你的應用
 

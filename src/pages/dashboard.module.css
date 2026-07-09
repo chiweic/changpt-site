@@ -1,0 +1,143 @@
+.gate {
+  max-width: 32rem;
+  margin: 4rem auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.gateTitle {
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.muted {
+  opacity: 0.7;
+}
+
+.err {
+  color: var(--changpt-seal);
+}
+
+.setupNote {
+  margin-top: 0.5rem;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  border: 1px dashed rgba(176, 146, 105, 0.5);
+  border-radius: 8px;
+  background: rgba(176, 146, 105, 0.06);
+  opacity: 0.9;
+}
+
+.dash {
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.logout {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  background: transparent;
+  color: var(--ifm-font-color-base);
+  border-radius: 8px;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+
+.demoBanner {
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  background: rgba(176, 146, 105, 0.1);
+  border: 1px solid rgba(176, 146, 105, 0.35);
+  font-size: 0.85rem;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.35rem 1.25rem;
+  border: 1px solid rgba(176, 146, 105, 0.25);
+  border-top: 2px solid var(--changpt-gold);
+  border-radius: 10px;
+  background: rgba(176, 146, 105, 0.05);
+}
+
+.tileLabel {
+  font-size: 0.82rem;
+  opacity: 0.7;
+}
+
+.tileValue {
+  font-family: var(--ifm-font-family-base);
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ifm-color-primary);
+}
+
+.tileUnit {
+  font-size: 0.8rem;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.sectionH {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: 3rem 1fr 3rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.barDate {
+  font-size: 0.78rem;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.barTrack {
+  height: 0.6rem;
+  background: rgba(176, 146, 105, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  background: var(--changpt-gold);
+  border-radius: 999px;
+}
+
+.barVal {
+  font-size: 0.8rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}

@@ -1,0 +1,13 @@
+{
+  "name": "changpt-dashboard-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Logto-gated Worker serving high-level KPIs to the ChanGPT dashboard",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^3.114.0"
+  }
+}
