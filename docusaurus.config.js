@@ -30,6 +30,29 @@ const config = {
     },
   ],
 
+  // Second blog instance dedicated to release notes / developer changelog,
+  // fed automatically by .github/workflows/changelog.yml (release → dated entry).
+  plugins: [
+    [
+      '@docusaurus/plugin-content-blog',
+      {
+        id: 'changelog',
+        routeBasePath: 'changelog',
+        path: 'changelog',
+        blogTitle: '更新記錄',
+        blogDescription: 'ChanGPT 版本更新與開發者記錄',
+        blogSidebarTitle: '近期更新',
+        showReadingTime: false,
+        onUntruncatedBlogPosts: 'ignore',
+        feedOptions: {
+          type: ['rss', 'atom'],
+          title: 'ChanGPT Changelog',
+          description: 'ChanGPT 版本更新',
+        },
+      },
+    ],
+  ],
+
   presets: [
     [
       'classic',
@@ -86,6 +109,7 @@ const config = {
           {to: '/research', label: '研究', position: 'left'},
           {to: '/demo', label: '體驗', position: 'left'},
           {to: '/blog', label: '網誌', position: 'left'},
+          {to: '/changelog', label: '更新', position: 'left'},
           {
             href: 'https://app.changpt.org',
             label: 'App ↗',
@@ -110,6 +134,7 @@ const config = {
               {label: '研究', to: '/research'},
               {label: '體驗', to: '/demo'},
               {label: '網誌', to: '/blog'},
+              {label: '更新記錄', to: '/changelog'},
             ],
           },
           {

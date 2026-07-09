@@ -2,3 +2,18 @@ changpt:
   label: ChanGPT
   permalink: /changpt
   description: ChanGPT 網站與產品消息
+
+release:
+  label: 版本更新
+  permalink: /release
+  description: 版本更新與變更記錄
+
+roadmap:
+  label: 產品藍圖
+  permalink: /roadmap
+  description: 產品方向與規劃
+
+essay:
+  label: 隨筆
+  permalink: /essay
+  description: 開發隨筆與思考

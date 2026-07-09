@@ -1,0 +1,95 @@
+name: Changelog from release
+
+# When a GitHub Release is published, turn its notes into a dated entry under
+# changelog/ and commit it to main. The commit triggers the normal Pages deploy,
+# so the release shows up on /changelog automatically.
+on:
+  release:
+    types: [published]
+  # Manual re-run for a given tag (e.g. to backfill), if ever needed.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to (re)generate an entry for
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: changelog
+  cancel-in-progress: false
+
+jobs:
+  append:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Resolve release payload
+        id: rel
+        # Pass event fields via env (never inline into the script) so release-note
+        # text can't break out of the shell command.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISPATCH_TAG: ${{ github.event.inputs.tag }}
+          EV_TAG: ${{ github.event.release.tag_name }}
+          EV_NAME: ${{ github.event.release.name }}
+          EV_BODY: ${{ github.event.release.body }}
+          EV_PUB: ${{ github.event.release.published_at }}
+        run: |
+          set -euo pipefail
+          if [ -n "${DISPATCH_TAG:-}" ]; then
+            # Manual run: pull the named release via the API.
+            gh release view "$DISPATCH_TAG" \
+              --json tagName,name,body,publishedAt \
+              -q '{tag:.tagName,name:.name,body:.body,pub:.publishedAt}' > rel.json
+          else
+            # Release event: read from env-provided payload.
+            jq -n \
+              --arg tag  "$EV_TAG" \
+              --arg name "$EV_NAME" \
+              --arg body "$EV_BODY" \
+              --arg pub  "$EV_PUB" \
+              '{tag:$tag,name:$name,body:$body,pub:$pub}' > rel.json
+          fi
+          cat rel.json
+
+      - name: Write changelog entry
+        run: |
+          set -euo pipefail
+          TAG=$(jq -r '.tag' rel.json)
+          NAME=$(jq -r '.name // .tag' rel.json)
+          BODY=$(jq -r '.body // ""' rel.json)
+          PUB=$(jq -r '.pub' rel.json)
+          DATE="${PUB%%T*}"                                   # YYYY-MM-DD
+          SLUG=$(printf '%s' "$TAG" | sed 's#[^A-Za-z0-9._-]#-#g')
+          FILE="changelog/${DATE}-${SLUG}.md"
+          mkdir -p changelog
+          # Front-matter title is JSON-encoded so quotes/colons can't break YAML.
+          TITLE_JSON=$(jq -n --arg t "$NAME" '$t')
+          {
+            echo "---"
+            echo "title: ${TITLE_JSON}"
+            echo "date: ${DATE}"
+            echo "tags: [release]"
+            echo "---"
+            echo ""
+            printf '%s\n' "$BODY"
+          } > "$FILE"
+          echo "Wrote $FILE"
+
+      - name: Commit & push
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git add changelog/
+          git commit -m "changelog: $(jq -r '.tag' rel.json)"
+          git push origin main
