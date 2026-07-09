@@ -45,42 +45,6 @@
   background: rgba(27, 27, 26, 0.05);
 }
 
-.explore {
-  padding: 3.5rem 0;
-}
-
-.exploreCard {
-  display: block;
-  height: 100%;
-  padding: 1.5rem;
-  margin-bottom: 1rem;
-  border: 1px solid rgba(27, 27, 26, 0.12);
-  border-radius: 8px;
-  color: inherit;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.exploreCard:hover {
-  text-decoration: none;
-  color: inherit;
-  border-color: #b09269;
-  box-shadow: 0 2px 12px rgba(27, 27, 26, 0.08);
-}
-
-.exploreCard h3 {
-  color: var(--ifm-color-primary);
-}
-
-.exploreCard p {
-  margin-bottom: 0;
-  color: var(--ifm-font-color-base);
-  opacity: 0.8;
-}
-
-[data-theme='dark'] .exploreCard {
-  border-color: rgba(250, 249, 246, 0.15);
-}
-
 @media screen and (max-width: 600px) {
   .hero {
     padding: 2.5rem 1rem 3rem;
