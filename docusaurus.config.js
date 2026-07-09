@@ -99,9 +99,7 @@ const config = {
           {
             title: '文件',
             items: [
-              {label: '開始使用', to: '/docs/intro'},
-              {label: 'Partner API Guide', to: '/docs/partner_api'},
-              {label: 'API Reference', to: '/docs/api_reference'},
+              {label: 'DDC Partner Access', to: '/docs/partner-access'},
             ],
           },
           {
