@@ -125,7 +125,7 @@ const config = {
             items: [
               {label: '夥伴總覽', to: '/docs/overview'},
               {label: 'DDC Partner Access', to: '/docs/partner-access'},
-              {label: 'Partner API Guide', to: '/docs/partner_api'},
+              {label: 'API 測試台', to: '/docs/playground'},
             ],
           },
           {

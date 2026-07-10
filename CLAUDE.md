@@ -42,4 +42,10 @@ Feature/explore content is data arrays inside these components — edit the arra
 
 ### Static assets & API examples
 
-`static/` is copied verbatim to the site root. Notably `static/examples/partner_api/` holds runnable Python samples (`client.py`, `demo*.py`, `requirements.txt`) for ChanGPT's **OpenAI-compatible Partner API** (OAuth 2.0 auth, threads, SSE streaming). The docs link to these by pathname (e.g. `pathname:///examples/partner_api/README.md`); keep the example files and the prose in `docs/partner_api.md` / `docs/api_reference.md` in sync. `build/` and `.docusaurus/` are generated and gitignored — never edit them.
+`static/` is copied verbatim to the site root. Partner access is now **MCP-only** — the
+docs surface is `docs/overview.md` (the MCP server family) + `docs/partner-access.md` (the
+DDC MCP guide) + `docs/playground.mdx` (in-browser `retrieve`). The former direct
+langgraph/OpenAI Partner API docs (`docs/partner_api.md`, `docs/api_reference.md`) were
+removed; `static/examples/partner_api/` still holds the old Python client samples for that
+app backend API — **legacy**, not linked from the docs, safe to delete later. `build/` and
+`.docusaurus/` are generated and gitignored — never edit them.

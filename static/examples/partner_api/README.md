@@ -1,6 +1,7 @@
 # Partner API Python client
 
-Minimal client for the Changpt backend API. See [../../docs/partner_api.md](../../docs/partner_api.md) for the full guide, endpoint list, and curl examples.
+Minimal client for the Changpt app backend API (OAuth 2.0, threads, SSE). **Legacy:**
+partner access is now over MCP — see the [DDC Partner Access guide](https://changpt.org/docs/partner-access). These samples are kept for reference only.
 
 ## Setup
 
