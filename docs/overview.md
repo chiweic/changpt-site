@@ -29,16 +29,17 @@ call directly over HTTP.
 
 ## MCP 服務 Servers
 
-| 服務 Service | 典藏 Corpus | 端點 Endpoint |
-|---|---|---|
-| **DDC** ⭐ | 《法鼓全集》＋ wisbook（聖嚴法師） | `https://ddc.changpt.org` ✅ 已上線 |
-| **CBETA** | 印順・太虛・演培・呂澂（CBETA 大藏經） | 開通時提供 |
-| **星雲大師** | 佛教叢書 | 開通時提供 |
-| **七葉佛教書舍** | 社群佛典（約 84 家） | 開通時提供 |
-| **法鼓 DDM** | 法鼓新聞・雜誌・學佛 Q&A・心靈小品・有聲書 | 開通時提供 |
-| **YouTube 開示** | 法鼓山影音轉錄 | 開通時提供 |
+| 服務 Service | 典藏 Corpus | 文件 Docs | 端點 Endpoint |
+|---|---|---|---|
+| **DDC** ⭐ | 《法鼓全集》＋ wisbook（聖嚴法師） | [DDC Guide](/docs/partner-access) | `https://ddc.changpt.org` ✅ 已上線 |
+| **CBETA** | 印順・太虛・演培・呂澂（CBETA 大藏經） | [CBETA Guide](/docs/cbeta-access) | 開通時提供 |
+| **星雲大師** | 佛教叢書 | [星雲 Guide](/docs/hsingyun-access) | 開通時提供 |
+| **七葉佛教書舍** | 社群佛典（約 84 家） | — | 開通時提供 |
+| **法鼓 DDM** | 法鼓新聞・雜誌・學佛 Q&A・心靈小品・有聲書 | — | 開通時提供 |
+| **YouTube 開示** | 法鼓山影音轉錄 | — | 開通時提供 |
 
-**DDC** 已上線並有完整文件；其餘服務採相同存取模型，端點與金鑰於開通時提供，並持續擴充。
+**DDC** 已上線並有完整文件；CBETA 與星雲大師採相同存取模型（文件如上），端點與金鑰於開通時
+提供；其餘服務持續擴充。
 
 ## 開始使用 Get started
 
