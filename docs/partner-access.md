@@ -8,9 +8,15 @@ sidebar_position: -1
 Access to the **法鼓全集 (Master Sheng Yen, 聖嚴法師)** retrieval service over the
 Model Context Protocol (MCP).
 
-The corpus is the full 《法鼓全集》 — Master Sheng Yen's **authored books** (110
-titles) — served as MCP tools you can call from Claude, an MCP-compatible client,
-or directly over HTTP.
+The corpus is Master Sheng Yen's work in **two editions**, served as MCP tools you
+can call from Claude, an MCP-compatible client, or directly over HTTP:
+
+- **《法鼓全集》** — his authored books (110 titles); `source: "faguquanji"`.
+- **wisbook** — the shengyen.org free-books edition; `source: "wisbook"`.
+
+`retrieve` searches **both** and merges by score; every result carries a `source`
+telling you which edition it came from (`attribution` is always `聖嚴法師`). A
+faguquanji-only deployment still works if the wisbook index isn't present.
 
 ---
 
@@ -81,11 +87,11 @@ URL and add the `Authorization` header.
 
 | Tool | Purpose |
 |---|---|
-| **`retrieve`** ⭐ *recommended* | Natural-language retrieval — returns, in **one call**, the top-`k` `Passage` objects, each with the matched `snippet` **and its section-bounded `context`** (the grounding text) plus `section_id`, `source`, `attribution`, `title`, `citation`, `book_id`, `mid_id`, `score`. Folds search + section grounding; ground answers in `context`, cite `section_id` + `attribution`. Same book scoping (`book_ids` / `exclude_book_ids`). |
+| **`retrieve`** ⭐ *recommended* | Natural-language retrieval — returns, in **one call**, the top-`k` `Passage` objects, each with the matched `snippet` **and its section-bounded `context`** (the grounding text) plus `section_id`, `source`, `attribution`, `title`, `citation`, `source_url`, `book_id`, `mid_id`, `score`. Searches both editions and merges by score. Ground answers in `context`, cite `section_id` + `attribution`; link with `source_url`. Args: `query`, `k` (1–20, default 5), `min_score` (default 0.30), plus book scoping (`book_ids` / `exclude_book_ids`). |
 | **`search_ddc_teachings`** *(legacy)* | ⚠️ **Deprecated — use `retrieve`.** Returns raw snippets (no grounding context), which invites over-search and weaker grounding. Kept only for backward compatibility; new integrations should call `retrieve`. Same book scoping. |
 | **`list_ddc_books`** | Enumerate the 110-book catalog (`book_code`, `book_title`, `category_title`) to build `book_ids` / `exclude_book_ids`. N
 o args. |
-| **`get_chapter`** | Fetch one full chapter by `chapter_code` (from a search hit). |
+| **`get_chapter`** | Fetch one full chapter by `chapter_code` (from a hit). Returns the full `body_text` + `pages`, a reader `source_url`, `citation`, and any `audio` pointers — audiobook episodes (聖嚴法師的有聲書) that read the chapter aloud (`episode_title`, `audio_url`, `duration_seconds`, `coverage`). |
 | **`get_book_outline`** | List a book's chapters (table of contents) by `book_code`. |
 
 ### Example: retrieve (recommended — chunk + chapter context in one call)
@@ -106,6 +112,7 @@ Returns a list of `Passage` objects, each:
   "snippet": "…the matched span…",
   "context": "…the matched span's section (topic-bounded), sized to a grounding budget — the basis…",
   "citation": "《聖嚴法師教默照禪》，第十一輯，頁 42",
+  "source_url": "https://ddc.shengyen.org/?doc=11-03-002&page=42",
   "book_id": "04-03",
   "mid_id": "11-03-002",
   "score": 0.98
@@ -114,8 +121,10 @@ Returns a list of `Passage` objects, each:
 
 Ground answers in `context` and cite `section_id` + `attribution`. The `context` is
 the matched passage's **topic-bounded section**, sized server-side to a grounding
-budget (no argument). `mid_id` is the chapter code (use with `get_chapter` for the
-whole chapter); `title` is a section label for navigation, not a citation.
+budget (no argument). `source` names the edition (`faguquanji` or `wisbook`);
+`source_url` is a human-readable reader deep link for that passage (link it from
+your citations). `mid_id` is the chapter code (use with `get_chapter` for the whole
+chapter); `title` is a section label for navigation, not a citation.
 
 ### Example: search_ddc_teachings (raw snippets)
 
@@ -143,6 +152,28 @@ Then fetch the full chapter:
 ```json
 // get_chapter
 { "chapter_code": "11-03-002" }
+```
+
+Returns the full chapter (`body_text`, `pages`, `source_url`, `citation`) plus any
+`audio` pointers — audiobook episodes reading it aloud:
+
+```json
+{
+  "chapter_code": "11-03-002",
+  "chapter_title": "默照禪的下手方法",
+  "book_code": "04-03",
+  "body_text": "…full chapter text…",
+  "source_url": "https://ddc.shengyen.org/?doc=11-03-002",
+  "citation": "《聖嚴法師教默照禪》，第十一輯",
+  "audio": [
+    {
+      "episode_title": "默照禪 12",
+      "audio_url": "https://…/episode.mp3",
+      "duration_seconds": 1730,
+      "coverage": 0.82
+    }
+  ]
+}
 ```
 
 **Book scoping recap:** omit both `book_ids` and `exclude_book_ids` → search all

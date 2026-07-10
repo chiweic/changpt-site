@@ -2,7 +2,8 @@ import Heading from '@theme/Heading';
 import styles from './styles.module.css';
 
 // 典藏規模 — per-archive stat tiles. Figures counted from the source repos:
-//   法鼓全集   ~/repo/crawler/data/faguquanji.valid.jsonl
+//   法鼓全集   ~/repo/crawler/data/faguquanji.valid.jsonl (+ wisbook.jsonl:
+//              104 冊 / 790 章 — the shengyen.org free-books edition, same master)
 //   CBETA      ~/repo/cbeta_mcp/data/cbeta_juans.jsonl (印順/太虛/演培/呂澂)
 //   星雲大師   ~/repo/crawler/data/hsingyun.jsonl (佛教叢書 subset, not the 365-冊 全集)
 //   YouTube    ~/repo/crawler/data/videos_ddmtv01|ddmtv02|ddmmedia1321.jsonl
@@ -11,12 +12,13 @@ import styles from './styles.module.css';
 const ARCHIVES = [
   {
     name: '法鼓全集',
-    sub: '聖嚴法師著作',
+    sub: '聖嚴法師 · 法鼓全集＋wisbook',
     status: 'live',
     stats: [
       {value: '110', unit: '冊'},
       {value: '4,071', unit: '章'},
       {value: '28,953', unit: '頁'},
+      {value: '+104', unit: 'wisbook 冊'},
     ],
   },
   {
