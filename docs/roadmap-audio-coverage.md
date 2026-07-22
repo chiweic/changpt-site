@@ -1,56 +1,47 @@
 ---
-title: Roadmap — Complete Audio Coverage
+title: 藍圖 — 完整語音涵蓋
 slug: roadmap-audio-coverage
 sidebar_position: 11
 ---
 
-# Roadmap — Complete Audio Coverage
+# 藍圖 — 完整語音涵蓋
 
-**Goal:** every teaching that appears in question-answering — book chapters and e-book
-passages alike — can be listened to, not only read. Where a produced podcast exists we use
-it; where none exists, we generate narration.
+**目標：** 讓問答中出現的每一則教法 — 無論是書籍章節或電子書段落 — 都能聆聽，而不只是閱讀。
+有製作 Podcast 者沿用之，無者則產生朗讀。
 
-This page is a public-facing summary of the plan; implementation detail lives in the
-engineering repository.
+本頁為對外摘要；實作細節保留於工程儲存庫中。
 
-## Design principles
+## 設計原則
 
-- **Offline-first.** Audio is generated in batches and stored as files. There is no
-  real-time text-to-speech in the request path, which keeps answers fast and makes the audio
-  portable.
-- **Keyed and cacheable.** Each clip is tied to a voice identity and its source text, so it
-  can be regenerated or migrated without re-deriving anything.
-- **Consistent with the reader.** Generated audio uses the same text the reader shows, so
-  what you hear matches what you see.
+- **離線優先。** 語音以批次方式產出並存為檔案，請求路徑中不做即時合成，讓回答保持迅速，
+  也讓音檔易於搬移。
+- **可鍵值化、可快取。** 每段音檔繫於一個嗓音身分與其來源文字，因此可重新產製或搬遷，
+  無需重新推導任何內容。
+- **與閱讀器一致。** 產出的語音使用與閱讀器相同的文字，聽到的與看到的一致。
 
-## Voice approach
+## 嗓音方式
 
-Two open, permissively-licensed synthesis systems were evaluated for quality and the ability
-to reproduce a specific voice. The result of the evaluation:
+我們評估了兩套開放、寬鬆授權的合成系統，比較其品質與重現特定嗓音的能力。評估結果：
 
-- **Zero-shot voice cloning** — producing a voice from a single clean reference clip, with no
-  training — matched or exceeded a fine-tuned model when the source material is older archival
-  audio.
-- **Decision:** zero-shot cloning is the synthesis approach. The remaining quality lever is
-  the choice of reference clip, not a training run.
+- **零樣本（zero-shot）語音複製** — 以單一乾淨的參考片段產生嗓音、無須訓練 — 在來源為
+  早期典藏音檔時，品質可媲美甚至勝過微調模型。
+- **決策：** 採用零樣本複製作為合成方式。剩下的品質關鍵是參考片段的選擇，而非訓練。
 
-## Rollout stages
+## 上線階段
 
-1. **Neutral / narrator voice** for chapters and e-books without existing audio.
-2. **Master's voice**, gated on the appropriate institutional approvals.
+1. 為尚無音檔的章節與電子書提供**中性／旁白嗓音**。
+2. **法師本人嗓音**，以取得相關機構授權為前提。
 
-Each stage produces standard audio files that plug into the existing reader — the same
-playback row already used for podcast chapters — so no new playback machinery is needed.
+各階段皆產出標準音檔，接入現有閱讀器 — 即目前 Podcast 章節已使用的播放列 — 因此無需
+新增任何播放機制。
 
-## Status
+## 現況
 
-Planning and voice evaluation are **complete**:
+規劃與嗓音評估**已完成**：
 
-- The offline-first design is settled — generated audio ships as files that plug into the
-  existing reader, so adding it introduces **no new real-time service**.
-- The synthesis approach is settled — zero-shot voice cloning, with the reference clip as the
-  single quality lever.
+- 離線優先的設計已定案 — 產出的語音以檔案形式接入現有閱讀器，因此加入語音**不引入任何
+  即時服務**。
+- 合成方式已定案 — 採零樣本語音複製，參考片段為唯一的品質關鍵。
 
-Remaining before rollout: the production audio build itself, and — for the Master's voice —
-the appropriate institutional approvals. There is no change to current behavior in the
-meantime.
+上線前尚待：正式語音產製本身，以及 — 就法師本人嗓音而言 — 取得相關機構授權。在此之前
+現有行為不變。
