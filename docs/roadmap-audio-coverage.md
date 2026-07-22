@@ -44,5 +44,13 @@ playback row already used for podcast chapters — so no new playback machinery 
 
 ## Status
 
-Planning and voice evaluation are complete. The production build and any use of the Master's
-voice are pending approvals; there is no change to current behavior in the meantime.
+Planning and voice evaluation are **complete**:
+
+- The offline-first design is settled — generated audio ships as files that plug into the
+  existing reader, so adding it introduces **no new real-time service**.
+- The synthesis approach is settled — zero-shot voice cloning, with the reference clip as the
+  single quality lever.
+
+Remaining before rollout: the production audio build itself, and — for the Master's voice —
+the appropriate institutional approvals. There is no change to current behavior in the
+meantime.
