@@ -44,7 +44,9 @@ Feature/explore content is data arrays inside these components — edit the arra
 
 `static/` is copied verbatim to the site root. Partner access is now **MCP-only** — the
 docs surface is `docs/overview.md` (the MCP server family) + `docs/partner-access.md` (the
-DDC MCP guide) + `docs/playground.mdx` (in-browser `retrieve`). The former direct
+DDC MCP guide — **generated** from the `ddc_mcp` repo's `docs/PARTNER_ACCESS.md` by its
+sync workflow, which opens a PR here; do **not** hand-edit it, edit the source in ddc_mcp)
++ `docs/playground.mdx` (in-browser `retrieve`). The former direct
 langgraph/OpenAI Partner API docs (`docs/partner_api.md`, `docs/api_reference.md`) were
 removed; `static/examples/partner_api/` still holds the old Python client samples for that
 app backend API — **legacy**, not linked from the docs, safe to delete later. `build/` and
