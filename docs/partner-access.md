@@ -147,34 +147,53 @@ Returns a list of hits, each:
 }
 ```
 
-Then fetch the full chapter:
+Then fetch the full chapter with `get_chapter` — see the next example.
+
+### Example: get_chapter (full chapter + audio podcast)
+
+Feed a `chapter_code` (from a `search_ddc_teachings` hit, or a `retrieve` hit's
+`mid_id`) to pull the **whole chapter**, including any **`audio` pointers** —
+audiobook / podcast episodes (聖嚴法師的有聲書) that read the chapter aloud. Use them
+to offer a "listen to this chapter" affordance; the chapter text stays the grounding
+source.
 
 ```json
 // get_chapter
 { "chapter_code": "11-03-002" }
 ```
 
-Returns the full chapter (`body_text`, `pages`, `source_url`, `citation`) plus any
-`audio` pointers — audiobook episodes reading it aloud:
+Returns the full chapter plus its audio episodes:
 
 ```json
 {
   "chapter_code": "11-03-002",
   "chapter_title": "默照禪的下手方法",
   "book_code": "04-03",
+  "book_title": "聖嚴法師教默照禪",
   "body_text": "…full chapter text…",
   "source_url": "https://ddc.shengyen.org/?doc=11-03-002",
   "citation": "《聖嚴法師教默照禪》，第十一輯",
   "audio": [
     {
-      "episode_title": "默照禪 12",
-      "audio_url": "https://…/episode.mp3",
+      "episode_title": "《聖嚴法師教默照禪》有聲書 11",
+      "audio_url": "https://…/默照禪-11.mp3",
       "duration_seconds": 1730,
-      "coverage": 0.82
+      "coverage": 0.86
+    },
+    {
+      "episode_title": "《聖嚴法師教默照禪》有聲書 12",
+      "audio_url": "https://…/默照禪-12.mp3",
+      "duration_seconds": 1512,
+      "coverage": 0.71
     }
   ]
 }
 ```
+
+Each `audio` entry carries `episode_title` (display label), `audio_url` (the mp3 to
+play), `duration_seconds`, and `coverage` — the fraction of the chapter's text that
+episode reads (n-gram alignment), so you can surface the fullest reading first or
+list episodes in order. `audio` is `[]` when no episode is mapped to the chapter.
 
 **Book scoping recap:** omit both `book_ids` and `exclude_book_ids` → search all
 books; `book_ids: ["04-03"]` → only that book (exhaustive within it);
